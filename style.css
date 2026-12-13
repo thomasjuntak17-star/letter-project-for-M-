@@ -1,0 +1,71 @@
+:root {
+  --bg: #1b2032;
+  --ink: #e8e4ef;
+  --muted: #9a97ad;
+  --accent: #d39aa8;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.2rem, 3.6vw, 1.5rem);
+  line-height: 1.7;
+  display: flex;
+  justify-content: center;
+}
+
+main {
+  width: 100%;
+  max-width: 34rem;
+  padding: 12vh 1.5rem 14vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#open {
+  font: inherit;
+  font-style: italic;
+  color: var(--accent);
+  background: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.6rem 1.8rem;
+  cursor: pointer;
+  margin-top: 30vh;
+  transition: background 0.3s, color 0.3s;
+}
+
+#open:hover { background: var(--accent); color: var(--bg); }
+#open:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+#letter { width: 100%; }
+
+#letter p {
+  margin: 0;
+  min-height: 1.7em;
+  opacity: 0;
+  transition: opacity 1.6s ease;
+}
+
+#letter p.show { opacity: 1; }
+
+#letter p.sign {
+  margin-top: 0.4rem;
+  color: var(--accent);
+  font-style: italic;
+}
+
+#letter p.code {
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #letter p { transition: none; }
+}
